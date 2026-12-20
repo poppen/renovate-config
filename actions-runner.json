@@ -1,0 +1,16 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Keep the self-hosted actions-runner base image current",
+  "packageRules": [
+    {
+      "description": "Runners register with --disableupdate and GitHub stops assigning jobs to runners that fall 30 days behind a release, so bumps merge without waiting for a person. Status checks are ignored because CI runs on the old image and cannot test the new one; run-loop.sh falls back to the last good image if the new one fails to start. No minimumReleaseAge: GHCR returns no release timestamps, so every update would be held",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ghcr.io/actions/actions-runner"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "actions-runner",
+      "schedule": ["at any time"],
+      "automerge": true,
+      "ignoreTests": true
+    }
+  ]
+}
